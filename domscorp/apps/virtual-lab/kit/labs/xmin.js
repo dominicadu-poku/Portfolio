@@ -1,0 +1,26 @@
+(function (Kit) {
+const { round, slip, art } = Kit;
+Kit.add({
+  id: 'xmin', name: 'Shortest X-ray', subject: 'Physics', year: 3, code: '3.4.1.CS1', from: 'Physics learner material, SHS 3, X-rays (the activity is our own)',
+  finds: 'Raise the tube voltage and find the shortest wavelength.', wall: ['#1f3040', '#101a24'],
+  aim: 'An X-ray tube gives out many wavelengths, but none below a sharp limit. What sets the limit?',
+  steps: ['Choose the target metal.', 'Change the tube voltage.', 'Plot the shortest wavelength against 1/V.'],
+  words: [[/(shortest|minimum|cut.?off) wavelength/, 12], [/x.?ray (spectrum|tube)|duane/, 11], [/x.?ray.*(voltage|wavelength)/, 10], [/bremsstrahlung|continuous spectrum/, 10]],
+  set: { t: { label: 'Target', of: { W: 'Tungsten', Mo: 'Molybdenum' }, start: 'Mo' }, V: { label: 'Tube voltage', min: 20, max: 100, step: 10, unit: ' kV', start: 40 } }, hold: ['t'], button: 'Take the spectrum', time: 1200,
+  tip: 'A crystal spreads the X-rays by wavelength, and a detector counts them.',
+  model: v => ({ l: 1239.84 / v.V }), read: (v, m) => ({ V: v.V, q: round(1000 / v.V, 2), l: round(m.l * (1 + slip(.012)), 1), k: v.t === 'Mo' ? v.V > 20 ? 'Lines at 63 and 71 pm' : 'No sharp lines' : v.V >= 70 ? 'Lines at 18 and 21 pm' : 'No sharp lines' }), cols: [['V', 'Voltage, kV'], ['q', '1000/V, 1/kV', 2], ['l', 'Shortest wavelength, pm', 1], ['k', 'Sharp lines']],
+  x: { k: 'q', label: '1000/V, 1/kV', name: 'voltage', max: 55, step: 10 }, y: { k: 'l', label: 'Shortest wavelength, pm', max: 70, step: 10 }, sweep: () => [20, 30, 40, 60, 80, 100].map(V => ({ V })),
+  found: f => `Gradient = <strong>${f.m.toFixed(3)}</strong>. The shortest wavelength is hc ÷ eV, and the target does not matter.`,
+  ask: { title: 'Look inside a chest', q: 'A chest X-ray uses <strong>120 kV</strong>. What is its shortest wavelength, in picometres?', unit: 'pm', tol: .04, right: f => f.m * 1000 / 120, well: () => 'Here one electron gives all its energy to one photon.', work: f => `<p>1000 ÷ 120 = 8.33</p><p>λ = ${f.m.toFixed(3)} × 8.33 = <strong>${(f.m * 1000 / 120).toFixed(1)} pm</strong></p>`, slips: [[f => f.m * 120, 'A higher voltage gives a shorter wavelength.']] },
+  exact: () => 10.33,
+  limits: 'The shape of the curve is a simple sketch, but its end point and the sharp lines are at their true wavelengths.',
+  scene: (v, m, u, last) => { const t = last ? 1 : u, X = l => 60 + l * 4, Y = 370, f = l => l <= m.l ? 0 : (v.V / 100) ** 1.6 * 5200 * (l / m.l - 1) / (l * l) * 2.2; const mx = Math.max(...Array.from({ length: 120 }, (_, i) => f(i + 1))), H = 60 + 90 * v.V / 100; let p = `M${X(m.l)} ${Y}`; for (let l = m.l; l <= 120 * t; l += 1) p += `L${X(l)} ${Y - f(l) / mx * H}`; const lines = v.t === 'Mo' ? v.V > 20 ? [[63, 50], [71, 90]] : [] : v.V >= 70 ? [[18.4, 40], [21, 70]] : []; let s = `<rect x="40" y="150" width="520" height="236" rx="10" fill="#0d1520" stroke="#6b7a90" stroke-width="3"/><path d="M60 170V370H550" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="${p}" fill="none" stroke="#7dffb0" stroke-width="3"/>`; for (const [l, h] of lines) if (l <= 120 * t && l > m.l) { const y = Y - f(l) / mx * H; s += `<path d="M${X(l) - 4} ${y}L${X(l)} ${y - h * .6}L${X(l) + 4} ${y}" fill="none" stroke="#ffd34d" stroke-width="3"/>`; } for (let l = 20; l <= 120; l += 20) s += art.text(X(l), 406, l, 14, 'middle'); return s + `<path d="M${X(m.l)} ${Y}v-26" stroke="#ff8fb8" stroke-width="4"/>` + art.text(550, 428, 'Wavelength, pm', 14, 'end') + '<rect x="60" y="46" width="230" height="70" rx="34" fill="#cfeaf5" fill-opacity=".2" stroke="#cfeaf5" stroke-width="3"/><path d="M80 66v30" stroke="#ff8a3c" stroke-width="7"/><path d="M250 58l24 12v32l-24-8z" fill="#c3ccd2"/>' + `<path d="M90 81H${90 + 158 * Math.min(1, t * 2)}" stroke="#7de8ff" stroke-width="4" stroke-dasharray="9 7"/>` + (t > .4 ? '<path d="M256 84l-18 52M262 86l-6 54M268 88l6 50" stroke="#ff8fb8" stroke-width="3"/>' : '') + art.text(60, 34, `${v.V} kV on ${v.t === 'Mo' ? 'molybdenum' : 'tungsten'}`, 19) + art.screen(400, 46, 160, last ? last.l.toFixed(1) + ' pm' : '?', 'Shortest wavelength'); },
+  quiz: () => [
+    [1, 'How are X-rays made in a tube?', 'Fast electrons are stopped by a metal target', ['A gas burns', 'Light passes through a lens', 'Atoms split'], 'Most of the energy becomes heat in the target.', {}],
+    [2, 'The tube voltage is doubled. What happens to the shortest wavelength?', 'It halves', ['It doubles', 'It stays the same', 'It becomes four times shorter'], 'λ = hc ÷ eV', { V: 80 }],
+    [2, 'What sets the wavelengths of the sharp lines?', 'The metal of the target', ['The tube voltage', 'The tube current', 'The room temperature'], 'They come from electrons that fall between inner shells.', { t: 'Mo' }],
+    [3, 'What is the largest photon energy from a 60 kV tube?', '60 keV', ['60 eV', '120 keV', '30 keV'], 'One electron gives all its energy to one photon.', { V: 60 }],
+    [4, 'The tube current is raised at the same voltage. What changes?', 'More X-rays, but the same shortest wavelength', ['Shorter wavelengths', 'Fewer X-rays', 'The target metal'], 'More electrons arrive, each with the same energy.', {}]
+  ]
+});
+})(typeof module !== 'undefined' ? require('../kit.js') : window.Kit);

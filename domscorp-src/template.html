@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomsCorp</title>
+<meta name="claude:search" content="DomsCorp portfolio: a catalogue of apps for Android, Windows and the browser, each with a screenshot, details and a download or open button. Visitors search, filter by device and install. Like a small personal app store.">
+<meta name="description" content="Free apps by Domy for Android, Windows and the browser. Download them or open them online.">
+<meta property="og:title" content="DomsCorp"><meta property="og:description" content="Free apps for Android, Windows and the browser.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f4f4f1);--soft:light-dark(#5a5a57,#b0b0aa);--line:light-dark(#d9d9d4,#3a3a38);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+h1,h2,h3,p,ul,ol{margin:0}img{max-width:100%;display:block}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#2f6bff);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.top{background:var(--sun);color:#141414;--focus:#141414}
+.top .wrap{padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}
+h1{font-size:clamp(56px,13vw,168px);line-height:.86;font-weight:800;letter-spacing:-.055em;margin-left:-.04em}
+.top .row{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;margin-top:clamp(20px,3vw,36px)}
+.top p{font-size:clamp(18px,2vw,22px);line-height:1.35;max-width:34ch}.top a{color:inherit;font-weight:700;padding-block:10px;display:inline-block}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px}
+.bar input[type=search]{flex:1 1 220px;height:46px;padding:0 16px;border:1.500px solid var(--ink);border-radius:8px;background:var(--bg);font-size:16px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex:0 1 auto}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;height:46px;padding:0 14px;font-weight:500;color:var(--soft)}
+fieldset :checked+span{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ink)}fieldset :focus-visible+span{outline:3px solid #2f6bff}
+#count{padding-block:22px 14px;color:var(--soft)}
+.grid{list-style:none;padding:0;margin:0 0 72px;display:grid;gap:16px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--c);color:#fff;border-radius:14px;overflow:hidden;--focus:#fff}
+.tile:nth-child(1),.tile:nth-child(2){grid-column:span 3}
+.grid[data-n="2"] .tile,.grid[data-n="4"] .tile{grid-column:span 3}
+.grid[data-n="9"] .tile:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.grid[data-n="9"] .tile:last-child .pic{width:38%;padding:0}.grid[data-n="9"] .tile:last-child .acts{margin:0}
+.pic{height:230px;overflow:hidden;flex:none}.tile:nth-child(-n+2) .pic{height:clamp(230px,27vw,340px)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .4s}
+.screen .pic{padding:22px 0 0 22px}.screen .pic img{border-radius:8px 0 0 0;object-position:left top}
+.phone .pic{padding-top:22px}.phone .pic img{width:min(220px,64%);margin:auto;border-radius:18px 18px 0 0}
+.icon .pic{display:grid;place-items:center;padding-top:20px}.icon .pic img{width:auto;height:180px;border-radius:30px}
+.tile:hover .pic img{scale:1.025}
+.txt{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:6px}
+.tile h3{font-size:24px;line-height:1.1;letter-spacing:-.02em}.tile h3 button{all:unset;cursor:pointer}.tile h3 button::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tile h3 button:focus-visible::after{outline:3px solid #fff;outline-offset:-6px}
+.tile .facts{font-size:14px;opacity:.86}
+.acts{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:12px}
+.go,.copy{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;background:#fff;color:#141414;border:0;cursor:pointer}
+.go small{font-size:14px;font-weight:500}.go:hover{background:var(--sun)}
+.soon{font-weight:700;min-height:44px;display:inline-flex;align-items:center}.more{font-weight:500;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+#none{padding:20px 0 90px;font-size:20px}#none button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline}
+dialog{width:min(640px,100vw - 24px);max-height:min(860px,100dvh - 24px);padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden;opacity:0;translate:0 24px;transition:opacity .2s,translate .25s,display .25s allow-discrete,overlay .25s allow-discrete}
+dialog[open]{display:flex;flex-direction:column;opacity:1;translate:0 0}@starting-style{dialog[open]{opacity:0;translate:0 24px}}
+dialog::backdrop{background:#000a}
+dialog header{display:flex;gap:16px;align-items:center;background:var(--c);color:#fff;padding:18px 20px;--focus:#fff}dialog header img{border-radius:14px;width:64px;height:64px}dialog header div{flex:1}
+dialog h2{font-size:26px;line-height:1.1;letter-spacing:-.02em}.x{align-self:start;width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
+.body{overflow:auto;padding:22px;display:grid;gap:12px}.body h3{font-size:18px;margin-top:8px}.body ul,.body ol{padding-left:22px;display:grid;gap:6px}.lead{font-size:20px;line-height:1.35;font-weight:500}.body .facts{color:var(--soft)}
+summary{cursor:pointer;padding-block:8px;font-weight:500}code{font-size:13px;overflow-wrap:anywhere}
+dialog footer{display:flex;flex-wrap:wrap;gap:12px;padding:14px 22px;border-top:1px solid var(--line)}dialog .go{background:var(--ink);color:var(--bg)}dialog .go:hover{background:var(--sun);color:#141414}.copy{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.500px var(--line)}
+.help{background:light-dark(#f1f1ec,#1f1f1e)}.help .wrap{padding-block:clamp(40px,6vw,80px);display:grid;gap:36px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.help h2{grid-column:1/-1;font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-.035em;max-width:16ch}.help h3{font-size:21px;margin-bottom:10px}.help ol{padding-left:22px;display:grid;gap:8px}.help p{margin-top:12px;color:var(--soft)}
+.end{background:#141414;color:#fff}.end .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}.end a{color:var(--sun);padding-block:10px;margin-block:-10px}
+.preview{background:#141414;color:#fff;padding:10px 16px;text-align:center}
+@media(max-width:960px){.tile,.tile:nth-child(n){grid-column:span 3}.help .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid .tile.tile:nth-child(n){grid-column:1/-1;flex-direction:column;align-items:stretch}.grid .tile.tile:nth-child(n) .pic{width:auto}fieldset{width:100%;justify-content:space-between}fieldset span{padding:0 8px}.bar .wrap{gap:4px}.bar input[type=search]{flex-basis:100%}.pic,.tile:nth-child(-n+2) .pic{height:200px}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*){transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--PREVIEW-->
+<header class="top"><div class="wrap"><h1>DomsCorp</h1><div class="row"><p>Free apps for your phone, your PC and your classroom, made by Domy.</p><a href="#install-help">Need help installing?</a></div></div></header>
+<main>
+<div class="bar"><div class="wrap" role="search">
+<input type="search" id="q" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
+<fieldset aria-label="Show apps for"><label><input type="radio" name="on" id="on-all" value="" checked><span>All</span></label><label><input type="radio" name="on" id="on-web" value="web"><span>Browser</span></label><label><input type="radio" name="on" id="on-android" value="android"><span>Android</span></label><label><input type="radio" name="on" id="on-windows" value="windows"><span>Windows</span></label></fieldset>
+</div></div>
+<div class="wrap">
+<p id="count" role="status"><!--N--> apps</p>
+<ul class="grid" id="grid" data-n="<!--N-->">
+<!--TILES-->
+</ul>
+<p id="none" hidden>No app matches that. <button type="button" id="clear">Show all apps</button></p>
+</div>
+<section class="help" id="install-help"><div class="wrap"><h2>How to install</h2>
+<div><h3>On Android</h3><ol><li>Tap Download, then open the file.</li><li>If Android asks, allow your browser to install apps, then go back.</li><li>Tap Install.</li></ol><p>Android asks because these apps are not on Google Play.</p></div>
+<div><h3>On Windows</h3><ol><li>Choose Download, then run the file.</li><li>If you see "Windows protected your PC", choose More info, then Run anyway.</li><li>Follow the setup.</li></ol><p>The warning appears because the apps are not signed yet. Continue only if you downloaded the file from this page.</p></div>
+<div><h3>In a browser</h3><ol><li>Open the app. There is nothing to download.</li><li>To keep it like a normal app, open the browser menu.</li><li>Choose Install app or Add to Home screen.</li></ol></div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><span>DomsCorp, made by Domy</span><a href="#q">Back to the apps</a></div></footer>
+<!--DIALOGS-->
+<script>
+{
+const $=s=>document.querySelector(s),tiles=[...document.querySelectorAll('.tile')],q=$('#q');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const draw=()=>{const words=q.value.toLowerCase().split(/\s+/).filter(Boolean),on=$('[name=on]:checked').value;let n=0;
+ for(const t of tiles){const ok=(!on||t.dataset.on===on)&&words.every(w=>t.dataset.find.includes(w));t.hidden=!ok;n+=ok}$('#grid').dataset.n=n;
+ $('#count').textContent=n+(n===1?' app':' apps');$('#none').hidden=n>0};
+const show=()=>document.startViewTransition&&!calm?document.startViewTransition(draw):draw();
+q.addEventListener('input',draw);document.querySelectorAll('[name=on]').forEach(r=>r.addEventListener('change',show));
+$('#clear').addEventListener('click',()=>{q.value='';$('#on-all').checked=true;show();q.focus()});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dialog[open]')){e.preventDefault();q.focus()}});
+const setHash=v=>{try{history.replaceState(null,'',v||location.pathname+location.search)}catch{}};
+const open=id=>{const d=document.getElementById(id);if(d?.tagName!=='DIALOG'||d.open)return;$('dialog[open]')?.close();d.showModal();d.querySelector('.body').scrollTop=0;setHash('#'+id)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open);
+ if(e.target.closest('.x')||e.target.tagName==='DIALOG')e.target.closest('dialog').close()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!$('dialog[open]'))setHash('')}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;try{await navigator.clipboard.writeText(u);b.textContent='Copied'}catch{b.textContent=u}setTimeout(()=>b.textContent='Copy link',2500)}));
+const go=()=>open(location.hash.slice(1));addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
