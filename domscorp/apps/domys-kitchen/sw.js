@@ -1,6 +1,6 @@
 // Offline support. App files come from the phone first and refresh quietly in the background.
-const APP = "app-12", PHOTOS = "photos-1";
-const FILES = ["./", "manifest.webmanifest", "icon-192.png"];
+const APP = "app-13", PHOTOS = "photos-1";
+const FILES = ["./", "app.css", "splash.js", "app.js", "recipes.js", "pantry.js", "sign.woff2", "manifest.webmanifest", "icon-192.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
