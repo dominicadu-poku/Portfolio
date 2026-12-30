@@ -1,6 +1,6 @@
 // Builds index.html from apps.json. Run: node build.mjs <site folder> [public address for a preview]
-import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
-const [,,site,base='']=process.argv, here=path.dirname(new URL(import.meta.url).pathname);
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+const [,,site,base='']=process.argv, here=path.dirname(fileURLToPath(import.meta.url));
 const apps=JSON.parse(fs.readFileSync(path.join(here,'apps.json'),'utf8'));
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const label={web:'Browser',android:'Android',windows:'Windows'}, list=(a,t='ul')=>`<${t}>${a.map(x=>`<li>${h(x)}</li>`).join('')}</${t}>`;
