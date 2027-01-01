@@ -1,0 +1,6 @@
+# Netlify publishes the ready-built site in domscorp/ on each push to main.
+[build]
+  publish = "domscorp"
+  # Skip pushes that leave the site unchanged: each Netlify deploy uses plan credits.
+  # Exit code 0 means skip. The first deploy (both refs equal) always builds.
+  ignore = 'test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- domscorp netlify.toml'
